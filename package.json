@@ -1,0 +1,26 @@
+{
+  "name": "ai-governance-portal",
+  "version": "1.0.0",
+  "description": "AI-Powered Multi-Lingual E-Governance Assistant Portal",
+  "main": "index.html",
+  "scripts": {
+    "start": "npx http-server . -p 3000 -o",
+    "dev": "npx live-server --port=3000 --open=/index.html"
+  },
+  "keywords": [
+    "e-governance",
+    "ai",
+    "multilingual",
+    "accessibility",
+    "chatbot"
+  ],
+  "author": "Drishti IAS",
+  "license": "MIT",
+  "devDependencies": {
+    "http-server": "^14.1.1",
+    "live-server": "^1.2.0"
+  },
+  "dependencies": {
+    "speech-synthesis": "^0.1.0"
+  }
+}

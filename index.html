@@ -1,0 +1,379 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI-Powered E-Governance Assistant Portal</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="container">
+            <div class="header-content">
+                <div class="logo">
+                    <i class="fas fa-university"></i>
+                    <span>E-Governance Assistant</span>
+                </div>
+                <div class="header-actions">
+                    <div class="language-selector">
+                        <select id="languageSelect" aria-label="Select Language">
+                            <option value="en">English</option>
+                            <option value="hi">हिन्दी</option>
+                            <option value="ta">தமிழ்</option>
+                            <option value="bn">বাংলা</option>
+                            <option value="mr">मराठी</option>
+                            <option value="te">తెలుగు</option>
+                            <option value="gu">ગુજરાતી</option>
+                            <option value="kn">ಕನ್ನಡ</option>
+                            <option value="ml">മലയാളം</option>
+                            <option value="pa">ਪੰਜਾਬੀ</option>
+                        </select>
+                    </div>
+                    <button class="theme-toggle" id="themeToggle" aria-label="Toggle Dark Mode">
+                        <i class="fas fa-moon" id="themeIcon"></i>
+                        <span class="theme-text" data-translate="dark_mode">Dark Mode</span>
+                    </button>
+                    <button class="login-btn" id="loginBtn">
+                        <i class="fas fa-user"></i>
+                        <span data-translate="login">Login</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="container">
+            <div class="hero-content">
+                <div class="hero-text">
+                    <h1 data-translate="hero_title">Your Digital Government Assistant</h1>
+                    <p data-translate="hero_subtitle">Access government services easily in your language with AI-powered guidance</p>
+                    <div class="hero-actions">
+                        <button class="btn btn-primary" id="startChatBtn">
+                            <i class="fas fa-comments"></i>
+                            <span data-translate="start_chat">Start Chat</span>
+                        </button>
+                        <button class="btn btn-secondary" id="voiceAssistantBtn">
+                            <i class="fas fa-microphone"></i>
+                            <span data-translate="voice_assistant">Voice Assistant</span>
+                        </button>
+                    </div>
+                </div>
+                <div class="hero-image">
+                    <div class="chat-preview">
+                        <div class="chat-bubble user">
+                            <span data-translate="chat_example_user">I need help with my birth certificate</span>
+                        </div>
+                        <div class="chat-bubble assistant">
+                            <span data-translate="chat_example_bot">I'll help you apply for your birth certificate. Let me guide you through the process step by step.</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Services Section -->
+    <section class="services">
+        <div class="container">
+            <h2 data-translate="popular_services">Popular Government Services</h2>
+            <p class="services-intro" data-translate="services_intro">Access official government portals directly or get AI-powered assistance for your applications</p>
+            
+            <!-- Service Categories -->
+            <div class="service-categories">
+                <button class="category-btn active" data-category="all" data-translate="all_services">All Services</button>
+                <button class="category-btn" data-category="identity" data-translate="identity_docs">Identity Documents</button>
+                <button class="category-btn" data-category="financial" data-translate="financial_services">Financial Services</button>
+                <button class="category-btn" data-category="social" data-translate="social_security">Social Security</button>
+                <button class="category-btn" data-category="civic" data-translate="civic_services">Civic Services</button>
+            </div>
+            
+            <div class="services-grid">
+                <div class="service-card" data-service="birth-certificate" data-category="identity">
+                    <div class="service-icon">
+                        <i class="fas fa-certificate"></i>
+                    </div>
+                    <h3 data-translate="birth_certificate">Birth Certificate</h3>
+                    <p data-translate="birth_certificate_desc">Apply for birth certificate online</p>
+                    <div class="service-actions">
+                        <button class="btn btn-outline" data-translate="get_started">Get Started</button>
+                        <a href="https://crsorgi.gov.in/web/index.php/auth/login" target="_blank" rel="noopener noreferrer" class="external-link" data-translate="visit_official">Visit Official Site</a>
+                    </div>
+                </div>
+                <div class="service-card" data-service="aadhaar" data-category="identity">
+                    <div class="service-icon">
+                        <i class="fas fa-id-card"></i>
+                    </div>
+                    <h3 data-translate="aadhaar_card">Aadhaar Card</h3>
+                    <p data-translate="aadhaar_desc">Update or apply for Aadhaar</p>
+                    <div class="service-actions">
+                        <button class="btn btn-outline" data-translate="get_started">Get Started</button>
+                        <a href="https://uidai.gov.in/" target="_blank" rel="noopener noreferrer" class="external-link" data-translate="visit_official">Visit Official Site</a>
+                    </div>
+                </div>
+                <div class="service-card" data-service="pension" data-category="social">
+                    <div class="service-icon">
+                        <i class="fas fa-piggy-bank"></i>
+                    </div>
+                    <h3 data-translate="pension_scheme">Pension Scheme</h3>
+                    <p data-translate="pension_desc">Apply for government pension</p>
+                    <div class="service-actions">
+                        <button class="btn btn-outline" data-translate="get_started">Get Started</button>
+                        <a href="https://pensionersportal.gov.in/" target="_blank" rel="noopener noreferrer" class="external-link" data-translate="visit_official">Visit Official Site</a>
+                    </div>
+                </div>
+                <div class="service-card" data-service="subsidy" data-category="financial">
+                    <div class="service-icon">
+                        <i class="fas fa-hand-holding-heart"></i>
+                    </div>
+                    <h3 data-translate="subsidy_status">Subsidy Status</h3>
+                    <p data-translate="subsidy_desc">Check your subsidy status</p>
+                    <div class="service-actions">
+                        <button class="btn btn-outline" data-translate="get_started">Get Started</button>
+                        <a href="https://pmkisan.gov.in/" target="_blank" rel="noopener noreferrer" class="external-link" data-translate="visit_official">Visit Official Site</a>
+                    </div>
+                </div>
+                <div class="service-card" data-service="ration-card" data-category="social">
+                    <div class="service-icon">
+                        <i class="fas fa-credit-card"></i>
+                    </div>
+                    <h3 data-translate="ration_card">Ration Card</h3>
+                    <p data-translate="ration_desc">Apply for ration card</p>
+                    <div class="service-actions">
+                        <button class="btn btn-outline" data-translate="get_started">Get Started</button>
+                        <a href="https://nfsa.gov.in/" target="_blank" rel="noopener noreferrer" class="external-link" data-translate="visit_official">Visit Official Site</a>
+                    </div>
+                </div>
+                <div class="service-card" data-service="voter-id" data-category="civic">
+                    <div class="service-icon">
+                        <i class="fas fa-vote-yea"></i>
+                    </div>
+                    <h3 data-translate="voter_id">Voter ID</h3>
+                    <p data-translate="voter_desc">Register for voter ID</p>
+                    <div class="service-actions">
+                        <button class="btn btn-outline" data-translate="get_started">Get Started</button>
+                        <a href="https://www.nvsp.in/" target="_blank" rel="noopener noreferrer" class="external-link" data-translate="visit_official">Visit Official Site</a>
+                    </div>
+                </div>
+                <div class="service-card" data-service="pan-card" data-category="identity">
+                    <div class="service-icon">
+                        <i class="fas fa-id-badge"></i>
+                    </div>
+                    <h3 data-translate="pan_card">PAN Card</h3>
+                    <p data-translate="pan_desc">Apply for or update PAN card</p>
+                    <div class="service-actions">
+                        <button class="btn btn-outline" data-translate="get_started">Get Started</button>
+                        <a href="https://www.incometax.gov.in/iec/foportal/help/individual/return-preparation/pan" target="_blank" rel="noopener noreferrer" class="external-link" data-translate="visit_official">Visit Official Site</a>
+                    </div>
+                </div>
+                <div class="service-card" data-service="passport" data-category="identity">
+                    <div class="service-icon">
+                        <i class="fas fa-passport"></i>
+                    </div>
+                    <h3 data-translate="passport">Passport</h3>
+                    <p data-translate="passport_desc">Apply for passport services</p>
+                    <div class="service-actions">
+                        <button class="btn btn-outline" data-translate="get_started">Get Started</button>
+                        <a href="https://portal2.passportindia.gov.in/" target="_blank" rel="noopener noreferrer" class="external-link" data-translate="visit_official">Visit Official Site</a>
+                    </div>
+                </div>
+                <div class="service-card" data-service="driving-license" data-category="civic">
+                    <div class="service-icon">
+                        <i class="fas fa-id-card-alt"></i>
+                    </div>
+                    <h3 data-translate="driving_license">Driving License</h3>
+                    <p data-translate="driving_desc">Apply for driving license</p>
+                    <div class="service-actions">
+                        <button class="btn btn-outline" data-translate="get_started">Get Started</button>
+                        <a href="https://parivahan.gov.in/" target="_blank" rel="noopener noreferrer" class="external-link" data-translate="visit_official">Visit Official Site</a>
+                    </div>
+                </div>
+                <div class="service-card" data-service="epf" data-category="financial">
+                    <div class="service-icon">
+                        <i class="fas fa-piggy-bank"></i>
+                    </div>
+                    <h3 data-translate="epf_services">EPF Services</h3>
+                    <p data-translate="epf_desc">Employee Provident Fund services</p>
+                    <div class="service-actions">
+                        <button class="btn btn-outline" data-translate="get_started">Get Started</button>
+                        <a href="https://www.epfindia.gov.in/" target="_blank" rel="noopener noreferrer" class="external-link" data-translate="visit_official">Visit Official Site</a>
+                    </div>
+                </div>
+                <div class="service-card" data-service="gst" data-category="financial">
+                    <div class="service-icon">
+                        <i class="fas fa-receipt"></i>
+                    </div>
+                    <h3 data-translate="gst_services">GST Services</h3>
+                    <p data-translate="gst_desc">Goods and Services Tax portal</p>
+                    <div class="service-actions">
+                        <button class="btn btn-outline" data-translate="get_started">Get Started</button>
+                        <a href="https://www.gst.gov.in/" target="_blank" rel="noopener noreferrer" class="external-link" data-translate="visit_official">Visit Official Site</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Chat Interface -->
+    <div class="chat-container" id="chatContainer">
+        <div class="chat-header">
+            <div class="chat-title">
+                <i class="fas fa-robot"></i>
+                <span data-translate="ai_assistant">AI Assistant</span>
+            </div>
+            <button class="chat-close" id="chatClose">
+                <i class="fas fa-times"></i>
+            </button>
+        </div>
+        <div class="chat-messages" id="chatMessages">
+            <div class="message assistant">
+                <div class="message-content">
+                    <span data-translate="welcome_message">Hello! I'm your AI assistant. How can I help you with government services today?</span>
+                </div>
+            </div>
+        </div>
+        <div class="chat-input-container">
+            <div class="chat-input">
+                <input type="text" id="chatInput" placeholder="Type your message..." data-translate-placeholder="type_message">
+                <button class="voice-btn" id="voiceBtn">
+                    <i class="fas fa-microphone"></i>
+                </button>
+                <button class="send-btn" id="sendBtn">
+                    <i class="fas fa-paper-plane"></i>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Login Modal -->
+    <div class="modal" id="loginModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 data-translate="login_title">Login to Your Account</h3>
+                <button class="modal-close" id="modalClose">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <div class="modal-body">
+                <div class="login-options">
+                    <button class="login-option" id="aadhaarLogin">
+                        <i class="fas fa-id-card"></i>
+                        <span data-translate="login_aadhaar">Login with Aadhaar</span>
+                    </button>
+                    <button class="login-option" id="mobileLogin">
+                        <i class="fas fa-mobile-alt"></i>
+                        <span data-translate="login_mobile">Login with Mobile</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Aadhaar Login Modal -->
+    <div class="modal" id="aadhaarModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 data-translate="aadhaar_login_title">Aadhaar Login</h3>
+                <button class="modal-close" id="aadhaarModalClose">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <div class="modal-body">
+                <form id="aadhaarForm">
+                    <div class="form-group">
+                        <label for="aadhaarNumber" data-translate="aadhaar_number">Aadhaar Number</label>
+                        <input type="text" id="aadhaarNumber" placeholder="Enter 12-digit Aadhaar number" maxlength="12">
+                    </div>
+                    <button type="submit" class="btn btn-primary" data-translate="send_otp">Send OTP</button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- Mobile Login Modal -->
+    <div class="modal" id="mobileModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 data-translate="mobile_login_title">Mobile Login</h3>
+                <button class="modal-close" id="mobileModalClose">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <div class="modal-body">
+                <form id="mobileForm">
+                    <div class="form-group">
+                        <label for="mobileNumber" data-translate="mobile_number">Mobile Number</label>
+                        <input type="tel" id="mobileNumber" placeholder="Enter 10-digit mobile number" maxlength="10">
+                    </div>
+                    <button type="submit" class="btn btn-primary" data-translate="send_otp">Send OTP</button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- Help Section -->
+    <section class="help-section">
+        <div class="container">
+            <h2 data-translate="need_help">Need Help?</h2>
+            <div class="help-options">
+                <div class="help-card">
+                    <i class="fas fa-phone"></i>
+                    <h3 data-translate="call_helpline">Call Helpline</h3>
+                    <p data-translate="call_desc">Speak with our support team</p>
+                    <button class="btn btn-outline" data-translate="call_now">Call Now</button>
+                </div>
+                <div class="help-card">
+                    <i class="fas fa-comments"></i>
+                    <h3 data-translate="live_chat">Live Chat</h3>
+                    <p data-translate="chat_desc">Chat with our support team</p>
+                    <button class="btn btn-outline" id="liveChatBtn" data-translate="start_chat">Start Chat</button>
+                </div>
+                <div class="help-card">
+                    <i class="fas fa-question-circle"></i>
+                    <h3 data-translate="faq">FAQ</h3>
+                    <p data-translate="faq_desc">Find answers to common questions</p>
+                    <button class="btn btn-outline" data-translate="view_faq">View FAQ</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h4 data-translate="about_us">About Us</h4>
+                    <p data-translate="about_desc">Making government services accessible to all citizens through AI-powered assistance.</p>
+                </div>
+                <div class="footer-section">
+                    <h4 data-translate="quick_links">Quick Links</h4>
+                    <ul>
+                        <li><a href="#" data-translate="privacy_policy">Privacy Policy</a></li>
+                        <li><a href="#" data-translate="terms_service">Terms of Service</a></li>
+                        <li><a href="#" data-translate="accessibility">Accessibility</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4 data-translate="contact_us">Contact Us</h4>
+                    <p data-translate="contact_info">Email: support@egovernance.gov.in<br>Phone: 1800-123-4567</p>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p data-translate="copyright">&copy; 2024 E-Governance Assistant Portal. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="config.js"></script>
+    <script src="gemini-ai.js"></script>
+    <script src="translations.js"></script>
+    <script src="service-status.js"></script>
+    <script src="analytics.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>
